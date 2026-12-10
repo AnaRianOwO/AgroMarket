@@ -13,12 +13,12 @@ body{
 :focus-visible {outline: 3px solid var(--color-primario); outline-offset: 2px;}
 
 
-.pagina {min-height: 100vh;  padding: 0 var(--espacio-4) var(--espacio-6);}
+.pagina {min-height: 100vh;  padding: 0;}
 
 .encabezado {
     display: flex; align-items: center;
     gap: var(--espacio-7); 
-    padding: var(--espacio-6);
+    padding: var(--espacio-5);
     border-bottom: var(--borde-1);
 }
 
@@ -31,30 +31,241 @@ body{
 
 .encabezado ul {
     display: flex; 
-    gap: var(--espacio-4);
+    gap: var(--espacio-1);
     position: relative;
     list-style: none;
     margin: 0;
     margin-right: auto;
-    padding: 0; 
-
 }
 
-.encabezado li {
-    font-size: var(--texto-base);
+/* Solo los enlaces del menu (ul), no los botones de la derecha */
+.encabezado ul a {
+    text-decoration: none;
+    padding: var(--espacio-4) var(--espacio-6);
+    color: var(--color-texto);
+}
+
+.encabezado ul a:hover {
+    background-color: var(--color-texto-nav);
+    border-radius: var(--radio-sm);
+    transition: background-color 0.5s ease;
 }
 
 .encabezado-acciones {
     display: flex;
-    gap: var(--espacio-2);
+    gap: var(--espacio-5);
 }
 
-.encabezado-acciones button {
+.btn-principal, .btn-secundario {
+    display: inline-block;   /* para que un enlace <a> tome el padding como un boton */
+    text-decoration: none;   /* quita el subrayado de los enlaces */
     padding: var(--espacio-4) var(--espacio-6);
     border: none;
-    border-radius: var(--radio-sm);
-    background-color: var(--color-primario);
-    color: var(--color-fondo-principal);
+    border-radius: var(--radio-md);
     cursor: pointer;
     font-size: var(--texto-base);
+}
+
+.btn-principal {
+    background-color: var(--color-primario);
+    color: var(--color-fondo-principal);
+}
+
+.btn-principal:hover {
+    background-color: var(--color-secundario);
+    transition: background-color 0.5s ease;
+}
+
+.btn-secundario {
+    color: var(--color-primario);
+    background-color: var(--color-fondo-principal);
+}
+
+.btn-secundario:hover {
+    background-color: var(--color-secundario);
+    color: var(--color-fondo-principal);
+    transition: background-color 0.9s ease;
+}
+
+.portada {
+    display: grid;
+    grid-template-columns: 1fr 1fr; 
+    align-items: center;
+    gap: var(--espacio-7);
+    padding: var(--espacio-7) var(--espacio-7);
+    background-color: var(--color-fondo-terciario);
+}
+
+.portada-etiqueta {
+    font-size: var(--texto-sm);
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--color-texto-secundario);
+    margin: 0 0 var(--espacio-5);
+}
+
+.portada h2 {
+    font-size: var(--texto-x2);
+    color: var(--color-primario);
+    line-height: 1.3;
+    margin: 0 0 var(--espacio-2);
+}
+
+.portada-descripcion {
+    max-width: 28rem;
+    color: var(--color-texto-terciario);
+    margin: 0 0 var(--espacio-5);
+}
+
+.portada-imagen {
+    display: flex; justify-content: center; align-items: center;
+    aspect-ratio: 7 / 5;
+    border-radius: var(--radio-lg);
+    background-color: var(--color-secundario);
+    color: var(--color-fondo-principal);
+    font-size: var(--texto-base);
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.productos {
+    padding: var(--espacio-7);
+}
+
+.productos-etiqueta {
+    font-size: var(--texto-sm);
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--color-secundario);
+    margin: 0 0 var(--espacio-4);
+}
+
+.productos h2 {
+    font-size: var(--texto-x1);
+    color: var(--color-texto);
+    margin: 0 0 var(--espacio-2);
+}
+
+.productos-descripcion {
+    color: var(--color-texto-terciario);
+    margin: 0 0 var(--espacio-6);
+}
+
+.productos-lista {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--espacio-6);
+}
+
+.tarjeta-producto {
+    display: flex; align-items: center;
+    gap: var(--espacio-6);
+    padding: var(--espacio-4);
+    border: var(--borde-1);
+    border-radius: var(--radio-md);
+    background-color: var(--color-fondo-principal);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.tarjeta-producto:hover {
+    box-shadow: var(--sombra-sm);
+    transform: translateY(-4px); 
+}
+
+.tarjeta-producto-imagen {
+    flex-shrink: 0;
+    width: 7rem;
+    aspect-ratio: 1;
+    border-radius: var(--radio-md);
+    background-color: var(--color-fondo-terciario);
+}
+
+.tarjeta-producto h3 {
+    font-size: var(--texto-base);
+    color: var(--color-texto);
+    margin: 0 0 var(--espacio-2);
+}
+
+.tarjeta-producto-productor {
+    font-size: var(--texto-sm);
+    color: var(--color-texto-terciario);
+    margin: 0 0 var(--espacio-4);
+}
+
+.tarjeta-producto-precio {
+    font-weight: 700;
+    color: var(--color-texto-secundario);
+    margin: 0 0 var(--espacio-4);
+}
+
+.tarjeta-producto-enlace {
+    font-size: var(--texto-sm);
+    font-weight: 600;
+    color: var(--color-primario);
+    text-decoration: none;
+}
+
+.tarjeta-producto-enlace:hover {
+    text-decoration: underline;
+}
+
+.pie-pagina {
+    padding: var(--espacio-7) var(--espacio-7) var(--espacio-5);
+    background-color: var(--color-primario);
+    color: var(--color-fondo-terciario);
+}
+
+.pie-pagina-contenido {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: var(--espacio-7);
+    padding-bottom: var(--espacio-6);
+}
+
+.pie-pagina h2 {
+    font-size: var(--texto-x1);
+    color: var(--color-fondo-principal);
+    line-height: 1;
+    margin: 0 0 var(--espacio-4);
+}
+
+.pie-pagina-descripcion {
+    max-width: 24rem;
+    font-size: var(--texto-sm);
+    margin: 0;
+}
+
+.pie-pagina h3 {
+    font-size: var(--texto-sm);
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--color-fondo-principal);
+    margin: 0 0 var(--espacio-4);
+}
+
+.pie-pagina ul {
+    display: flex; flex-direction: column;
+    gap: var(--espacio-2);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: var(--texto-sm);
+}
+
+.pie-pagina a {
+    color: var(--color-fondo-terciario);
+    text-decoration: none;
+}
+
+.pie-pagina a:hover {
+    color: var(--color-fondo-principal);
+    text-decoration: underline;
+}
+
+.pie-pagina-derechos {
+    padding-top: var(--espacio-5);
+    border-top: 1px solid var(--color-secundario);
+    font-size: var(--texto-sm);
+    text-align: center;
+    margin: 0;
 }
