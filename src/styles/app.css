@@ -1,0 +1,60 @@
+/* Estilos para APP usar los tokens diseño*/
+*, *::before, *::after {box-sizing: border-box;}
+
+body{
+    margin: 0;
+    font-family: var(--fuente);
+    font-size: var(--texto-base);
+    color: var(--color-texto);
+    background-color: var(--color-fondo-principal);
+}
+
+/* Contorno visible al navegar con teclado */
+:focus-visible {outline: 3px solid var(--color-primario); outline-offset: 2px;}
+
+
+.pagina {min-height: 100vh;  padding: 0 var(--espacio-4) var(--espacio-6);}
+
+.encabezado {
+    display: flex; align-items: center;
+    gap: var(--espacio-7); 
+    padding: var(--espacio-6);
+    border-bottom: var(--borde-1);
+}
+
+.encabezado h1 {
+    font-size: var(--texto-x1);
+    color: var(--color-primario);
+    margin: 0;
+    line-height: 1; 
+}
+
+.encabezado ul {
+    display: flex; 
+    gap: var(--espacio-4);
+    position: relative;
+    list-style: none;
+    margin: 0;
+    margin-right: auto;
+    padding: 0; 
+
+}
+
+.encabezado li {
+    font-size: var(--texto-base);
+}
+
+.encabezado-acciones {
+    display: flex;
+    gap: var(--espacio-2);
+}
+
+.encabezado-acciones button {
+    padding: var(--espacio-4) var(--espacio-6);
+    border: none;
+    border-radius: var(--radio-sm);
+    background-color: var(--color-primario);
+    color: var(--color-fondo-principal);
+    cursor: pointer;
+    font-size: var(--texto-base);
+}

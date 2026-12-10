@@ -1,0 +1,37 @@
+:root {
+    /* Colores */
+    --color-primario: #315C3B;
+    --color-secundario: #78916A;
+    --color-fondo-principal: #FFFFFF;
+    --color-fondo-secundario: #F9F7F1;
+    --color-fondo-terciario: #F3EBDD;
+    --color-texto: #263026;
+    --color-texto-secundario: #75523D;
+    --color-texto-terciario: #70786B;
+    --color-btn-exito: #E0F0DE;
+    --color-btn-error: #F5E3E0;
+    --color-btn-error-txt: #B24038;
+
+    /* Tipografia */
+    --fuente: 'Inter', system-ui, 'Segoe UI', Helvetica, Roboto, sans-serif;
+    --texto-sm: 0.875rem; /* 14px */
+    --texto-base: 1.125rem; /* 18px */
+    --texto-x1: 2rem; /* 32px */
+
+    /* Espacios */
+    --espacio-1: 0.25rem; /* 4px */
+    --espacio-2: 0.5rem; /* 8px */
+    --espacio-3: 0.75rem; /* 12px */
+    --espacio-4: 1rem; /* 16px */
+    --espacio-5: 1.5rem; /* 24px */
+    --espacio-6: 2rem; /* 32px */
+    --espacio-7: 3rem; /* 48px */
+
+    /* Bordes y sombras */
+    --radio-sm: 8px;
+    --radio-md: 12px;
+    --borde-1: 1px solid #E3E3D9;
+    --borde-2: 1px solid var(--color-texto-titulos);
+    --sombra-sm: 0 8px 24px rgb(0 0 0/ 0.08);
+
+}
