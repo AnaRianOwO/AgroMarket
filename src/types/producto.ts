@@ -1,5 +1,3 @@
-/* Tipos de los productos de AgroMarket */
-
 export type Categoria = 'frutas-verduras' | 'lacteos' | 'granos' | 'otros'
 
 export type Unidad = 'kg' | 'unidad' | 'litro' | 'cubeta' | 'libra'

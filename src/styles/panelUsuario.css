@@ -156,9 +156,6 @@
     text-align: center;
 }
 
-/* ---------- Panel del vendedor ---------- */
-
-/* Titulo a la izquierda y boton "Publicar producto" a la derecha */
 .panel-usuario-encabezado {
     display: flex;
     justify-content: space-between;
@@ -173,21 +170,19 @@
     margin: var(--espacio-6) 0 0;
 }
 
-/* La tabla puede deslizarse de lado si no cabe en la pantalla */
+
 .tabla-contenedor {
     overflow-x: auto;
 }
 
-/* ---------- Responsive ---------- */
 
-/* Tablet y celular: el menu lateral pasa a ser una barra arriba */
 @media (max-width: 1024px) {
     .panel-usuario {
         grid-template-columns: minmax(0, 1fr);
         grid-template-rows: auto 1fr;
     }
 
-    /* Fila 1: logo, rol y "Cerrar sesion"  ·  Fila 2: enlaces */
+
     .menu-lateral {
         flex-direction: row;
         flex-wrap: wrap;
@@ -209,7 +204,7 @@
         border-radius: var(--radio-sm);
     }
 
-    /* Los enlaces en fila; si no caben, se deslizan de lado */
+
     .menu-lateral nav {
         order: 3;
         flex-basis: 100%;
@@ -224,7 +219,7 @@
         white-space: nowrap;
     }
 
-    /* Los numeros se acomodan solos: 3 por fila si caben, si no 2 */
+
     .resumen {
         grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
         gap: var(--espacio-5);
@@ -237,15 +232,14 @@
         margin-bottom: var(--espacio-6);
     }
 
-    /* La tabla mantiene un ancho minimo para que no se apriete (se desliza de lado) */
+
     .tabla {
         min-width: 40rem;
     }
 }
 
-/* Celular: el menu se vuelve desplegable con el boton ☰ */
+
 @media (max-width: 640px) {
-    /* Menos espacio para que logo, rol y ☰ quepan en una sola fila */
     .menu-lateral {
         column-gap: var(--espacio-3);
         padding: var(--espacio-3) var(--espacio-4);
@@ -271,7 +265,6 @@
         background-color: var(--color-texto-nav);
     }
 
-    /* Escondidos hasta que se presione ☰ */
     .menu-lateral nav,
     .menu-lateral-salir {
         display: none;
@@ -283,7 +276,6 @@
         border-top: var(--borde-1);
     }
 
-    /* Los enlaces uno debajo del otro */
     .menu-lateral-abierto ul {
         flex-direction: column;
     }

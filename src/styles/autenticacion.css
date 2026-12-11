@@ -111,7 +111,6 @@
     margin-bottom: var(--espacio-5);
 }
 
-/* Mensaje cuando el correo o la contraseña estan mal */
 .autenticacion-error {
     width: 100%;
     padding: var(--espacio-3) var(--espacio-4);
@@ -130,9 +129,7 @@
     margin: var(--espacio-6) 0 0;
 }
 
-/* ---------- Responsive ---------- */
 
-/* Tablet y celular: el panel verde arriba (mas bajito) y el formulario debajo */
 @media (max-width: 1024px) {
     .autenticacion {
         grid-template-columns: 1fr;
@@ -158,7 +155,7 @@
     }
 }
 
-/* Celular: el formulario usa todo el ancho */
+
 @media (max-width: 640px) {
     .autenticacion-formulario {
         max-width: none;

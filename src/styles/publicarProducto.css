@@ -1,9 +1,3 @@
-/* Estilos exclusivos de la pagina Publicar producto */
-
-/* Formulario en 3 columnas:
-   fila 1 → nombre (2 columnas) + categoria
-   fila 2 → precio + cantidad + unidad
-   fila 3 y 4 → descripcion e imagen (las 3 columnas) */
 .publicar {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -19,10 +13,9 @@
 .publicar-completo,
 .publicar-imagen,
 .publicar-acciones {
-    grid-column: 1 / -1;   /* de la primera a la ultima columna */
+    grid-column: 1 / -1;   
 }
 
-/* ---------- Cada campo: etiqueta arriba y casilla abajo ---------- */
 .campo {
     display: flex;
     flex-direction: column;
@@ -55,9 +48,8 @@
     resize: vertical;
 }
 
-/* ---------- Imagen ---------- */
 .publicar-imagen {
-    position: relative;   /* el input escondido queda dentro del recuadro */
+    position: relative;   
     display: flex;
     justify-content: center;
     align-items: center;
@@ -72,7 +64,7 @@
     transition: border-color 0.3s ease;
 }
 
-/* El input de archivo no se ve, el recuadro hace su trabajo */
+
 .publicar-imagen input {
     position: absolute;
     width: 1px;
@@ -80,7 +72,7 @@
     opacity: 0;
 }
 
-/* Al pasar el mouse, arrastrar un archivo o navegar con teclado */
+
 .publicar-imagen:hover,
 .publicar-imagen-activa,
 .publicar-imagen:focus-within {
@@ -92,7 +84,7 @@
     color: var(--color-primario);
 }
 
-/* ---------- Botones ---------- */
+
 .publicar-acciones {
     display: flex;
     align-items: center;
@@ -112,9 +104,6 @@
     text-decoration: underline;
 }
 
-/* ---------- Responsive ---------- */
-
-/* Tablet: 2 columnas (el nombre ocupa toda la fila) */
 @media (max-width: 1024px) {
     .publicar {
         grid-template-columns: repeat(2, 1fr);
@@ -126,7 +115,7 @@
     }
 }
 
-/* Celular: un campo debajo del otro y los botones a lo ancho */
+
 @media (max-width: 640px) {
     .publicar {
         grid-template-columns: 1fr;

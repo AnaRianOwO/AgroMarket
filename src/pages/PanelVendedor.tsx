@@ -11,18 +11,15 @@ import { nombresUnidad } from '../utils/formato.ts'
 import '../styles/panelUsuario.css'
 
 export function PanelVendedor() {
-    // Productos que publico este vendedor
     const misProductos = productos.filter((producto) => producto.productor === productorDePrueba)
 
-    // Pedidos que le hicieron a esos productos
     const pedidosRecibidos = pedidos.filter((pedido) =>
         misProductos.some((producto) => producto.id === pedido.productoId)
     )
 
     const pendientes = pedidosRecibidos.filter((pedido) => pedido.estado === 'pendiente').length
-    const atendidas = pedidosRecibidos.length - pendientes   // aceptadas + rechazadas
+    const atendidas = pedidosRecibidos.length - pendientes 
 
-    // Solo las 5 mas recientes (la lista ya esta ordenada de la mas nueva a la mas vieja)
     const recientes = pedidosRecibidos.slice(0, 5)
 
     return (
@@ -30,7 +27,6 @@ export function PanelVendedor() {
             <MenuLateral rol = "Vendedor" enlaces = {enlacesVendedor}/>
 
             <main className = "panel-usuario-contenido">
-                {/* Titulo a la izquierda y boton a la derecha */}
                 <div className = "panel-usuario-encabezado">
                     <TituloSeccion
                         etiqueta = "Panel de vendedor"
@@ -70,7 +66,6 @@ export function PanelVendedor() {
                                         <td>{producto.nombre}</td>
                                         <td>{pedido.cantidad} {nombresUnidad[producto.unidad].corta}</td>
                                         <td className = "tabla-centro"><EtiquetaEstado estado = {pedido.estado}/></td>
-                                        {/* Aun no hace nada: despues abrira el pedido para aceptarlo o rechazarlo */}
                                         <td><Botones>Revisar</Botones></td>
                                     </tr>
                                 )

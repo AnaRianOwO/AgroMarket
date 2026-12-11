@@ -129,9 +129,6 @@
     margin: var(--espacio-4) 0 0;
 }
 
-/* ---------- Responsive ---------- */
-
-/* Tablet: la foto arriba y la informacion debajo */
 @media (max-width: 1024px) {
     .detalle-contenido {
         grid-template-columns: 1fr;
@@ -148,7 +145,6 @@
     }
 }
 
-/* Celular: las migas de pan pueden bajar de linea y el boton va a lo ancho */
 @media (max-width: 640px) {
     .detalle-ruta {
         flex-wrap: wrap;

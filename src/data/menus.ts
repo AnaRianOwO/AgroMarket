@@ -1,5 +1,3 @@
-/* Enlaces del menu lateral de cada panel (las paginas con "#" aun no existen) */
-
 export const enlacesComprador = [
     { to: '/',          texto: 'Mi inicio' },
     { to: '/productos', texto: 'Explorar productos' },

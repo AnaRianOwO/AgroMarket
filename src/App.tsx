@@ -15,13 +15,10 @@ export default function App() {
       <Routes>
         <Route path = "/" element = {<Inicio/>}/>
         <Route path = "/productos" element = {<ExplorarProductos/>}/>
-        {/* ":id" cambia segun el producto: /productos/1, /productos/2... */}
         <Route path = "/productos/:id" element = {<DetalleProducto/>}/>
         <Route path = "/iniciar-sesion" element = {<IniciarSesion/>}/>
         <Route path = "/crear-cuenta" element = {<CrearCuenta/>}/>
-        {/* Panel del comprador, se llega despues de iniciar sesion */}
         <Route path = "/comprador" element = {<MisPedidos/>}/>
-        {/* Panel del vendedor, tambien se llega despues de iniciar sesion */}
         <Route path = "/vendedor" element = {<PanelVendedor/>}/>
         <Route path = "/vendedor/publicar" element = {<PublicarProducto/>}/>
       </Routes>

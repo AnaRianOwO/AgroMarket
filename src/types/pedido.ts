@@ -1,5 +1,3 @@
-/* Tipos de los pedidos (solicitudes) de AgroMarket */
-
 export type EstadoPedido = 'pendiente' | 'aceptado' | 'rechazado'
 
 export type Pedido = {

@@ -1,7 +1,6 @@
 import { TarjetaProducto } from './TarjetaProducto.tsx'
 import type { Producto } from '../types/producto.ts'
 
-/* Cuadricula de tarjetas, recibe los productos que debe mostrar */
 type ListaProductosProps = {
     productos: Producto[]
 }

@@ -15,7 +15,6 @@ type MenuLateralProps = {
 
 export function MenuLateral({ rol, enlaces }: MenuLateralProps) {
     const navegar = useNavigate()
-    // Solo se usa en celular: el boton ☰ abre y cierra el menu desplegable
     const [menuAbierto, setMenuAbierto] = useState(false)
 
     function cerrarSesion() {
@@ -37,8 +36,7 @@ export function MenuLateral({ rol, enlaces }: MenuLateralProps) {
             >
                 <FontAwesomeIcon icon = {menuAbierto ? faXmark : faBars} aria-hidden = "true"/>
             </button>
-
-            {/* Al tocar un enlace el menu desplegable se cierra */}
+            
             <nav id = "menu-lateral-navegacion" aria-label = "Menú del usuario" onClick = {() => setMenuAbierto(false)}>
                 <ul>
                     {enlaces.map((enlace) => (

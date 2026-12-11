@@ -1,4 +1,3 @@
-/* Etiqueta pequeña + titulo + descripcion, igual en todas las secciones */
 type TituloSeccionProps = {
     etiqueta: string
     titulo: string

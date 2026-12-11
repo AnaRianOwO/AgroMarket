@@ -69,9 +69,7 @@
     margin: 0;
 }
 
-/* ---------- Responsive ---------- */
 
-/* Tablet: los filtros en una sola fila que se desliza de lado */
 @media (max-width: 1024px) {
     .explorar-filtros {
         flex-wrap: nowrap;
@@ -86,7 +84,7 @@
     }
 }
 
-/* Celular: la casilla de busqueda arriba y el boton "Buscar" debajo, a lo ancho */
+
 @media (max-width: 640px) {
     .explorar-buscador {
         flex-direction: column;

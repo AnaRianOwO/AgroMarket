@@ -1,6 +1,5 @@
-/* Selector − 1 + reutilizable (detalle de producto, y despues el carrito) */
 type SelectorCantidadProps = {
-    id: string                          // para unirlo con su <label htmlFor>
+    id: string                          
     valor: number
     minimo?: number
     maximo: number

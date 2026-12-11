@@ -1,7 +1,6 @@
 import type { EstadoPedido } from '../types/pedido.ts'
 import { nombresEstado } from '../utils/formato.ts'
 
-/* Etiqueta de color segun el estado: Pendiente, Aceptado o Rechazado */
 type EtiquetaEstadoProps = {
     estado: EstadoPedido
 }

@@ -225,7 +225,6 @@ body{
     text-decoration: underline;
 }
 
-/* Selector de cantidad reutilizable (componente SelectorCantidad) */
 .selector-cantidad {
     display: inline-flex;
     align-items: center;
@@ -348,22 +347,15 @@ body{
     margin: 0;
 }
 
-/* =====================================================
-   RESPONSIVE
-   Tablet: hasta 1024px  ·  Celular: hasta 640px
-   (los tamaños de letra y espacios grandes se ajustan en token.css)
-   ===================================================== */
 
-/* Pantallas medianas: menos espacio entre los enlaces del menu */
 @media (max-width: 1200px) {
     .encabezado ul a {
         padding: var(--espacio-4);
     }
 }
 
-/* ---------- Tablet ---------- */
+
 @media (max-width: 1024px) {
-    /* Encabezado: logo a la izquierda, ☰ a la derecha, menu desplegable debajo */
     .encabezado {
         flex-wrap: wrap;
         justify-content: space-between;
@@ -389,7 +381,6 @@ body{
         background-color: var(--color-texto-nav);
     }
 
-    /* Escondido hasta que se presione ☰ */
     .encabezado-navegacion {
         display: none;
         flex-basis: 100%;
@@ -424,17 +415,13 @@ body{
         text-align: center;
     }
 
-    /* Portada: el texto arriba y el recuadro verde debajo */
     .portada {
         grid-template-columns: 1fr;
     }
 
-    /* Tarjetas: 2 por fila */
     .lista-productos {
         grid-template-columns: repeat(2, 1fr);
     }
-
-    /* Footer: AgroMarket arriba a lo ancho, las otras dos columnas debajo */
     .pie-pagina-contenido {
         grid-template-columns: 1fr 1fr;
     }
@@ -444,9 +431,7 @@ body{
     }
 }
 
-/* ---------- Celular ---------- */
 @media (max-width: 640px) {
-    /* Tarjetas: 1 por fila */
     .lista-productos {
         grid-template-columns: 1fr;
         gap: var(--espacio-4);
@@ -460,7 +445,6 @@ body{
         width: 5.5rem;
     }
 
-    /* Footer: todo en una sola columna */
     .pie-pagina-contenido {
         grid-template-columns: 1fr;
         gap: var(--espacio-6);

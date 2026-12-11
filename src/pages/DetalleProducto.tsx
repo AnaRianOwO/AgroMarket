@@ -8,14 +8,12 @@ import { formatearPrecio, nombresCategoria, nombresUnidad } from '../utils/forma
 import '../styles/detalleProducto.css'
 
 export function DetalleProducto() {
-    // Lee el id de la direccion: /productos/1 → "1"
     const { id } = useParams()
     const producto = productos.find((p) => p.id === Number(id))
 
     const [cantidad, setCantidad] = useState(1)
     const [solicitado, setSolicitado] = useState(false)
 
-    // Si escriben un id que no existe, ej. /productos/999
     if (!producto) {
         return (
             <>

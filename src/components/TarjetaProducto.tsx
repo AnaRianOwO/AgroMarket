@@ -16,7 +16,6 @@ export function TarjetaProducto({ producto }: TarjetaProductoProps) {
                 <p className = "tarjeta-producto-precio">
                     {formatearPrecio(producto.precio)} / {nombresUnidad[producto.unidad].corta}
                 </p>
-                {/* Lleva al detalle, ej. /productos/1 */}
                 <Link to = {`/productos/${producto.id}`} className = "tarjeta-producto-enlace">
                     Ver producto <span aria-hidden = "true">→</span>
                 </Link>

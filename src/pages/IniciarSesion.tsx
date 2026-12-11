@@ -7,19 +7,16 @@ import { usuarios } from '../data/usuarios.ts'
 import '../styles/autenticacion.css'
 
 export function IniciarSesion() {
-    // useNavigate permite cambiar de pagina desde el codigo (no solo con un Link)
     const navegar = useNavigate()
     const [error, setError] = useState('')
 
     function manejarEnvio(evento: SubmitEvent<HTMLFormElement>) {
         evento.preventDefault()
 
-        // Lee lo que se escribio en el formulario (por el "name" de cada input)
         const datos = new FormData(evento.currentTarget)
         const correo = String(datos.get('correo')).trim().toLowerCase()
         const contrasena = String(datos.get('contrasena'))
 
-        // Busca un usuario de prueba con ese correo y contraseña
         const usuario = usuarios.find((u) => u.correo === correo && u.contrasena === contrasena)
 
         if (!usuario) {
@@ -27,7 +24,6 @@ export function IniciarSesion() {
             return
         }
 
-        // Cada rol va a su panel
         navegar(usuario.rol === 'vendedor' ? '/vendedor' : '/comprador')
     }
 
@@ -45,11 +41,8 @@ export function IniciarSesion() {
 
                     <label htmlFor = "contrasena">Contraseña</label>
                     <input id = "contrasena" name = "contrasena" type = "password" autoComplete = "current-password" required/>
-
-                    {/* Aun no existe la pagina para recuperar la contraseña */}
                     <a href = "#" className = "autenticacion-olvido">¿Olvidaste tu contraseña?</a>
 
-                    {/* Solo aparece si el correo o la contraseña estan mal */}
                     {error && <p className = "autenticacion-error" role = "alert">{error}</p>}
 
                     <Botones type = "submit">Iniciar sesión</Botones>

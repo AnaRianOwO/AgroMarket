@@ -5,14 +5,13 @@ import { faBars, faXmark } from '@fortawesome/free-solid-svg-icons'
 import { Botones } from './Botones.tsx'
 
 export function Encabezado() {
-    // En tablet y celular el menu se esconde y se abre con el boton ☰
     const [menuAbierto, setMenuAbierto] = useState(false)
 
     return (
         <header className = "encabezado">
             <h1 className = "">AgroMarket</h1>
 
-            {/* Solo se ve en tablet y celular (ver app.css) */}
+
             <button
                 type = "button"
                 className = "encabezado-menu-boton"
@@ -23,8 +22,6 @@ export function Encabezado() {
             >
                 <FontAwesomeIcon icon = {menuAbierto ? faXmark : faBars}/>
             </button>
-
-            {/* Al hacer clic en un enlace, el menu se cierra */}
             <div
                 id = "encabezado-navegacion"
                 className = {menuAbierto ? 'encabezado-navegacion encabezado-navegacion-abierta' : 'encabezado-navegacion'}

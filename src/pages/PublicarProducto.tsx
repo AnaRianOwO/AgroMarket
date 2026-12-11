@@ -17,9 +17,8 @@ export function PublicarProducto() {
     const [imagen, setImagen] = useState<File | null>(null)
     const [arrastrando, setArrastrando] = useState(false)
 
-    // Cuando se suelta una imagen sobre el recuadro
     function soltarImagen(evento: DragEvent<HTMLLabelElement>) {
-        evento.preventDefault()   // evita que el navegador abra la imagen
+        evento.preventDefault()   
         setArrastrando(false)
         const archivo = evento.dataTransfer.files[0]
         if (archivo && archivo.type.startsWith('image/')) {
@@ -31,8 +30,6 @@ export function PublicarProducto() {
         evento.preventDefault()
         const datos = new FormData(evento.currentTarget)
 
-        // Por ahora se agrega a la lista que esta en memoria:
-        // aparece en el catalogo y en el panel, pero se pierde al recargar la pagina
         productos.unshift({
             id: Math.max(...productos.map((p) => p.id)) + 1,
             nombre: String(datos.get('nombre')).trim(),
@@ -99,7 +96,6 @@ export function PublicarProducto() {
                         <textarea id = "descripcion" name = "descripcion" rows = {2} placeholder = "Describe el producto, origen y características..." required/>
                     </div>
 
-                    {/* Recuadro para la imagen: se puede hacer clic o arrastrar un archivo encima */}
                     <label
                         className = {arrastrando ? 'publicar-imagen publicar-imagen-activa' : 'publicar-imagen'}
                         onDragOver = {(evento) => { evento.preventDefault(); setArrastrando(true) }}

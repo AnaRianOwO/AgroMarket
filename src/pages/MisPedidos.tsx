@@ -11,7 +11,6 @@ import { formatearFecha, nombresUnidad } from '../utils/formato.ts'
 import '../styles/panelUsuario.css'
 
 export function MisPedidos() {
-    // Solo los pedidos que hizo este comprador
     const pedidos = todosLosPedidos.filter((pedido) => pedido.comprador === compradorDePrueba)
 
     function contar(estado: EstadoPedido) {
