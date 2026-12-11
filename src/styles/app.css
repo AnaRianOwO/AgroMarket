@@ -29,8 +29,21 @@ body{
     line-height: 1; 
 }
 
+/* Menu + botones: ocupan todo el espacio que sobra a la derecha del logo */
+.encabezado-navegacion {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    gap: var(--espacio-7);
+}
+
+/* El boton ☰ solo aparece en tablet y celular */
+.encabezado-menu-boton {
+    display: none;
+}
+
 .encabezado ul {
-    display: flex; 
+    display: flex;
     gap: var(--espacio-1);
     position: relative;
     list-style: none;
@@ -63,6 +76,7 @@ body{
     border: none;
     border-radius: var(--radio-md);
     cursor: pointer;
+    font-family: inherit;    /* los <button> no heredan la fuente solos */
     font-size: var(--texto-base);
 }
 
@@ -132,7 +146,8 @@ body{
     padding: var(--espacio-7);
 }
 
-.productos-etiqueta {
+/* Titulo de seccion reutilizable (componente TituloSeccion) */
+.titulo-seccion-etiqueta {
     font-size: var(--texto-sm);
     font-weight: 600;
     text-transform: uppercase;
@@ -140,18 +155,19 @@ body{
     margin: 0 0 var(--espacio-4);
 }
 
-.productos h2 {
+.titulo-seccion h2 {
     font-size: var(--texto-x1);
     color: var(--color-texto);
     margin: 0 0 var(--espacio-2);
 }
 
-.productos-descripcion {
+.titulo-seccion-descripcion {
     color: var(--color-texto-terciario);
     margin: 0 0 var(--espacio-6);
 }
 
-.productos-lista {
+/* Cuadricula de tarjetas reutilizable (componente ListaProductos) */
+.lista-productos {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: var(--espacio-6);
@@ -207,6 +223,68 @@ body{
 
 .tarjeta-producto-enlace:hover {
     text-decoration: underline;
+}
+
+/* Selector de cantidad reutilizable (componente SelectorCantidad) */
+.selector-cantidad {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--espacio-2);
+    padding: var(--espacio-1);
+    border-radius: var(--radio-sm);
+    background-color: var(--color-fondo-secundario);
+}
+
+.selector-cantidad button {
+    width: 2.5rem;
+    height: 2.5rem;
+    border: none;
+    border-radius: var(--radio-sm);
+    background-color: transparent;
+    font-size: var(--texto-base);
+    color: var(--color-texto);
+    cursor: pointer;
+}
+
+.selector-cantidad button:hover:not(:disabled) {
+    background-color: var(--color-texto-nav);
+}
+
+.selector-cantidad button:disabled {
+    color: var(--color-texto-terciario);
+    cursor: not-allowed;
+}
+
+.selector-cantidad output {
+    min-width: 2rem;
+    text-align: center;
+    font-size: var(--texto-sm);
+}
+
+/* Etiqueta de estado reutilizable (componente EtiquetaEstado) */
+.etiqueta-estado {
+    display: inline-block;
+    min-width: 8rem;
+    padding: var(--espacio-3) var(--espacio-4);
+    border-radius: var(--radio-sm);
+    font-size: var(--texto-sm);
+    font-weight: 600;
+    text-align: center;
+}
+
+.etiqueta-estado-pendiente {
+    background-color: var(--color-fondo-terciario);
+    color: var(--color-texto-secundario);
+}
+
+.etiqueta-estado-aceptado {
+    background-color: var(--color-btn-exito);
+    color: var(--color-primario);
+}
+
+.etiqueta-estado-rechazado {
+    background-color: var(--color-btn-error);
+    color: var(--color-btn-error-txt);
 }
 
 .pie-pagina {
@@ -268,4 +346,123 @@ body{
     font-size: var(--texto-sm);
     text-align: center;
     margin: 0;
+}
+
+/* =====================================================
+   RESPONSIVE
+   Tablet: hasta 1024px  ·  Celular: hasta 640px
+   (los tamaños de letra y espacios grandes se ajustan en token.css)
+   ===================================================== */
+
+/* Pantallas medianas: menos espacio entre los enlaces del menu */
+@media (max-width: 1200px) {
+    .encabezado ul a {
+        padding: var(--espacio-4);
+    }
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1024px) {
+    /* Encabezado: logo a la izquierda, ☰ a la derecha, menu desplegable debajo */
+    .encabezado {
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: var(--espacio-4);
+        padding: var(--espacio-4) var(--espacio-5);
+    }
+
+    .encabezado-menu-boton {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 2.75rem;
+        height: 2.75rem;
+        border: none;
+        border-radius: var(--radio-sm);
+        background-color: transparent;
+        font-size: var(--texto-x1);
+        color: var(--color-primario);
+        cursor: pointer;
+    }
+
+    .encabezado-menu-boton:hover {
+        background-color: var(--color-texto-nav);
+    }
+
+    /* Escondido hasta que se presione ☰ */
+    .encabezado-navegacion {
+        display: none;
+        flex-basis: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--espacio-4);
+        padding-top: var(--espacio-4);
+        border-top: var(--borde-1);
+    }
+
+    .encabezado-navegacion-abierta {
+        display: flex;
+    }
+
+    .encabezado ul {
+        flex-direction: column;
+        margin: 0;
+        padding: 0;
+    }
+
+    .encabezado ul a {
+        display: block;
+        padding: var(--espacio-3) var(--espacio-4);
+    }
+
+    .encabezado-acciones {
+        flex-direction: column;
+        gap: var(--espacio-3);
+    }
+
+    .encabezado-acciones a {
+        text-align: center;
+    }
+
+    /* Portada: el texto arriba y el recuadro verde debajo */
+    .portada {
+        grid-template-columns: 1fr;
+    }
+
+    /* Tarjetas: 2 por fila */
+    .lista-productos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Footer: AgroMarket arriba a lo ancho, las otras dos columnas debajo */
+    .pie-pagina-contenido {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .pie-pagina-contenido > :first-child {
+        grid-column: 1 / -1;
+    }
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 640px) {
+    /* Tarjetas: 1 por fila */
+    .lista-productos {
+        grid-template-columns: 1fr;
+        gap: var(--espacio-4);
+    }
+
+    .tarjeta-producto {
+        gap: var(--espacio-4);
+    }
+
+    .tarjeta-producto-imagen {
+        width: 5.5rem;
+    }
+
+    /* Footer: todo en una sola columna */
+    .pie-pagina-contenido {
+        grid-template-columns: 1fr;
+        gap: var(--espacio-6);
+    }
 }

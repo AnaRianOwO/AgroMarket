@@ -1,0 +1,145 @@
+/* Estilos exclusivos de la pagina Publicar producto */
+
+/* Formulario en 3 columnas:
+   fila 1 → nombre (2 columnas) + categoria
+   fila 2 → precio + cantidad + unidad
+   fila 3 y 4 → descripcion e imagen (las 3 columnas) */
+.publicar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--espacio-5);
+    max-width: 50rem;
+    padding: 0 var(--espacio-4);
+}
+
+.publicar-nombre {
+    grid-column: span 2;
+}
+
+.publicar-completo,
+.publicar-imagen,
+.publicar-acciones {
+    grid-column: 1 / -1;   /* de la primera a la ultima columna */
+}
+
+/* ---------- Cada campo: etiqueta arriba y casilla abajo ---------- */
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacio-2);
+}
+
+.campo label {
+    font-size: var(--texto-sm);
+    color: var(--color-texto);
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+    padding: var(--espacio-3) var(--espacio-4);
+    border: var(--borde-1);
+    border-radius: var(--radio-sm);
+    background-color: var(--color-fondo-secundario);
+    font-family: inherit;
+    font-size: var(--texto-sm);
+    color: var(--color-texto);
+}
+
+.campo input::placeholder,
+.campo textarea::placeholder {
+    color: var(--color-texto-terciario);
+}
+
+.campo textarea {
+    resize: vertical;
+}
+
+/* ---------- Imagen ---------- */
+.publicar-imagen {
+    position: relative;   /* el input escondido queda dentro del recuadro */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 6rem;
+    margin-top: var(--espacio-4);
+    padding: var(--espacio-6);
+    border: 2px dashed transparent;
+    border-radius: var(--radio-md);
+    background-color: var(--color-fondo-secundario);
+    color: var(--color-texto-terciario);
+    cursor: pointer;
+    transition: border-color 0.3s ease;
+}
+
+/* El input de archivo no se ve, el recuadro hace su trabajo */
+.publicar-imagen input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+/* Al pasar el mouse, arrastrar un archivo o navegar con teclado */
+.publicar-imagen:hover,
+.publicar-imagen-activa,
+.publicar-imagen:focus-within {
+    border-color: var(--color-secundario);
+}
+
+.publicar-imagen strong {
+    margin-left: var(--espacio-1);
+    color: var(--color-primario);
+}
+
+/* ---------- Botones ---------- */
+.publicar-acciones {
+    display: flex;
+    align-items: center;
+    gap: var(--espacio-6);
+    margin-top: var(--espacio-4);
+}
+
+.publicar-cancelar {
+    font-size: var(--texto-sm);
+    font-weight: 600;
+    color: var(--color-texto-terciario);
+    text-decoration: none;
+}
+
+.publicar-cancelar:hover {
+    color: var(--color-texto);
+    text-decoration: underline;
+}
+
+/* ---------- Responsive ---------- */
+
+/* Tablet: 2 columnas (el nombre ocupa toda la fila) */
+@media (max-width: 1024px) {
+    .publicar {
+        grid-template-columns: repeat(2, 1fr);
+        max-width: none;
+    }
+
+    .publicar-nombre {
+        grid-column: 1 / -1;
+    }
+}
+
+/* Celular: un campo debajo del otro y los botones a lo ancho */
+@media (max-width: 640px) {
+    .publicar {
+        grid-template-columns: 1fr;
+        padding: 0;
+    }
+
+    .publicar-acciones {
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--espacio-4);
+    }
+
+    .publicar-cancelar {
+        text-align: center;
+    }
+}

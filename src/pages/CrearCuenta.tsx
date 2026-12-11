@@ -1,6 +1,8 @@
 import type { SubmitEvent } from 'react'
 import { Link } from 'react-router'
 import { Botones } from '../components/Botones.tsx'
+import { PanelBienvenida } from '../components/PanelBienvenida.tsx'
+import '../styles/autenticacion.css'
 import '../styles/crearCuenta.css'
 
 export function CrearCuenta() {
@@ -9,18 +11,13 @@ export function CrearCuenta() {
     }
 
     return (
-        <main className = "crear-cuenta">
-            <section className = "crear-cuenta-panel">
-                <Link to = "/" className = "crear-cuenta-logo">AgroMarket</Link>
-                <div>
-                    <h2>El campo más cerca de tu hogar.</h2>
-                    <p>Una plataforma para apoyar a los productores locales y encontrar alimentos de calidad.</p>
-                </div>
-            </section>
+        <main className = "autenticacion">
+            <PanelBienvenida/>
 
-            <section className = "crear-cuenta-contenido">
-                <form className = "crear-cuenta-formulario" onSubmit = {manejarEnvio}>
+            <section className = "autenticacion-contenido">
+                <form className = "autenticacion-formulario" onSubmit = {manejarEnvio}>
                     <h1>Crea tu cuenta</h1>
+                    <p className = "autenticacion-subtitulo">Regístrate para empezar a comprar o vender.</p>
 
                     <label htmlFor = "nombre">Nombre</label>
                     <input id = "nombre" name = "nombre" type = "text" placeholder = "Ej. Andres" autoComplete = "given-name" required/>
@@ -48,8 +45,8 @@ export function CrearCuenta() {
 
                     <Botones type = "submit">Crear cuenta</Botones>
 
-                    <p className = "crear-cuenta-enlace">
-                        ¿Ya tienes una cuenta? <Link to = "/iniciar-sesion">Inicia sesión</Link>
+                    <p className = "autenticacion-enlace">
+                        <Link to = "/iniciar-sesion">¿Ya tienes una cuenta? Inicia sesión</Link>
                     </p>
                 </form>
             </section>

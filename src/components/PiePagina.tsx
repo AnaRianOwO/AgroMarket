@@ -1,3 +1,5 @@
+import { Link } from 'react-router'
+
 export function PiePagina() {
     const anio = new Date().getFullYear()
 
@@ -14,8 +16,8 @@ export function PiePagina() {
                 <nav aria-label = "Enlaces del pie de página">
                     <h3>Explorar</h3>
                     <ul>
-                        <li><a href = "#">Inicio</a></li>
-                        <li><a href = "#">Explorar productos</a></li>
+                        <li><Link to = "/">Inicio</Link></li>
+                        <li><Link to = "/productos">Explorar productos</Link></li>
                         <li><a href = "#">Cómo funciona</a></li>
                     </ul>
                 </nav>

@@ -38,3 +38,21 @@
     --sombra-sm: 0 8px 24px rgba(0, 0, 0, 0.296);
 
 }
+
+/* Tablet: los espacios grandes se reducen un poco */
+@media (max-width: 1024px) {
+    :root {
+        --espacio-7: 2rem; /* 32px */
+    }
+}
+
+/* Celular: letras y espacios grandes mas pequeños, para que todo quepa */
+@media (max-width: 640px) {
+    :root {
+        --texto-base: 1rem; /* 16px */
+        --texto-x1: 1.5rem; /* 24px */
+        --texto-x2: 2rem; /* 32px */
+        --espacio-6: 1.5rem; /* 24px */
+        --espacio-7: 1.25rem; /* 20px */
+    }
+}

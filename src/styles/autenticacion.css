@@ -1,0 +1,170 @@
+.autenticacion {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 100vh;
+}
+
+.autenticacion-panel {
+    display: flex;
+    flex-direction: column;
+    padding: var(--espacio-7);
+    background-color: var(--color-primario);
+    color: var(--color-fondo-terciario);
+}
+
+.autenticacion-logo {
+    font-size: var(--texto-x1);
+    font-weight: 700;
+    color: var(--color-fondo-principal);
+    text-decoration: none;
+}
+
+.autenticacion-panel div {
+    margin: auto 0;
+}
+
+.autenticacion-panel h2 {
+    max-width: 24rem;
+    font-size: var(--texto-x2);
+    color: var(--color-fondo-principal);
+    line-height: 1.3;
+    margin: 0 0 var(--espacio-5);
+}
+
+.autenticacion-panel p {
+    max-width: 22rem;
+    margin: 0;
+}
+
+.autenticacion-contenido {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: var(--espacio-7);
+    background-color: var(--color-fondo-principal);
+}
+
+.autenticacion-formulario {
+    display: flex; flex-direction: column;
+    width: 100%;
+    max-width: 22rem;
+}
+
+.autenticacion-formulario h1 {
+    font-size: var(--texto-x1);
+    color: var(--color-texto);
+    margin: 0 0 var(--espacio-2);
+}
+
+.autenticacion-subtitulo {
+    font-size: var(--texto-base);
+    color: var(--color-texto-terciario);
+    margin: 0 0 var(--espacio-6);
+}
+
+.autenticacion-formulario label {
+    font-size: var(--texto-base);
+    color: var(--color-texto);
+    margin-bottom: var(--espacio-2);
+}
+
+.autenticacion-formulario input:not([type="radio"]) {
+    padding: var(--espacio-3) var(--espacio-4);
+    margin-bottom: var(--espacio-4);
+    border: var(--borde-1);
+    border-radius: var(--radio-sm);
+    background-color: var(--color-fondo-secundario);
+    font-family: inherit;
+    font-size: var(--texto-base);
+    color: var(--color-texto);
+}
+
+.autenticacion-formulario input::placeholder {
+    color: var(--color-texto-terciario);
+}
+
+.autenticacion-formulario button {
+    align-self: center;
+    margin-bottom: var(--espacio-5);
+}
+
+.autenticacion-enlace {
+    color: var(--color-primario);
+    text-align: center;
+    margin: 0;
+}
+
+.autenticacion-enlace a,
+.autenticacion-olvido {
+    color: var(--color-primario);
+    text-decoration: none;
+}
+
+.autenticacion-enlace a:hover,
+.autenticacion-olvido:hover {
+    text-decoration: underline;
+}
+
+.autenticacion-olvido {
+    align-self: flex-end;
+    font-size: var(--texto-sm);
+    margin-bottom: var(--espacio-5);
+}
+
+/* Mensaje cuando el correo o la contraseña estan mal */
+.autenticacion-error {
+    width: 100%;
+    padding: var(--espacio-3) var(--espacio-4);
+    border-radius: var(--radio-sm);
+    background-color: var(--color-btn-error);
+    color: var(--color-btn-error-txt);
+    font-size: var(--texto-sm);
+    text-align: center;
+    margin: 0 0 var(--espacio-5);
+}
+
+.autenticacion-nota {
+    font-size: var(--texto-sm);
+    color: var(--color-texto-terciario);
+    text-align: center;
+    margin: var(--espacio-6) 0 0;
+}
+
+/* ---------- Responsive ---------- */
+
+/* Tablet y celular: el panel verde arriba (mas bajito) y el formulario debajo */
+@media (max-width: 1024px) {
+    .autenticacion {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+    }
+
+    .autenticacion-panel div {
+        margin: var(--espacio-6) 0 0;
+    }
+
+    .autenticacion-panel h2 {
+        max-width: none;
+        font-size: var(--texto-x1);
+        margin-bottom: var(--espacio-3);
+    }
+
+    .autenticacion-panel p {
+        max-width: none;
+    }
+
+    .autenticacion-contenido {
+        align-items: flex-start;
+    }
+}
+
+/* Celular: el formulario usa todo el ancho */
+@media (max-width: 640px) {
+    .autenticacion-formulario {
+        max-width: none;
+    }
+
+    .autenticacion-formulario button {
+        align-self: stretch;
+    }
+}

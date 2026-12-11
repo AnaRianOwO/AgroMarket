@@ -1,0 +1,297 @@
+
+/* minmax(0, 1fr): el contenido puede encogerse; sin esto, la tabla estira la pagina */
+.panel-usuario {
+    display: grid;
+    grid-template-columns: 16rem minmax(0, 1fr);
+    min-height: 100vh;
+}
+
+.panel-usuario-contenido {
+    padding: var(--espacio-7);
+}
+
+.panel-usuario-subtitulo {
+    font-size: var(--texto-base);
+    color: var(--color-texto);
+    margin: 0 0 var(--espacio-5);
+    padding-left: var(--espacio-4);
+}
+
+.menu-lateral {
+    display: flex;
+    flex-direction: column;
+    padding: var(--espacio-6) var(--espacio-4);
+    background-color: var(--color-fondo-secundario);
+    border-right: var(--borde-1);
+}
+
+/* El boton ☰ solo aparece en celular */
+.menu-lateral-boton {
+    display: none;
+}
+
+.menu-lateral-salir {
+    display: flex;
+    align-items: center;
+    gap: var(--espacio-3); 
+    margin-top: auto;
+    padding: var(--espacio-3) var(--espacio-4);
+    border: none;
+    border-top: var(--borde-1);
+    border-radius: 0;
+    background-color: transparent;
+    font-family: inherit;
+    font-size: var(--texto-base);
+    font-weight: 600;
+    color: var(--color-btn-error-txt);
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.menu-lateral-salir:hover {
+    border-radius: var(--radio-sm);
+    background-color: var(--color-btn-error);
+}
+
+.menu-lateral-logo {
+    display: block;
+    padding: 0 var(--espacio-2);
+    font-size: var(--texto-x1);
+    font-weight: 700;
+    color: var(--color-primario);
+    text-decoration: none;
+}
+
+.menu-lateral-rol {
+    padding: 0 var(--espacio-2);
+    font-size: var(--texto-sm);
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--color-texto-terciario);
+    margin: var(--espacio-2) 0 var(--espacio-6);
+}
+
+.menu-lateral ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacio-2);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.menu-lateral a:not(.menu-lateral-logo) {
+    display: block;
+    padding: var(--espacio-3) var(--espacio-4);
+    border-radius: var(--radio-sm);
+    font-size: var(--texto-base);
+    color: var(--color-texto-terciario);
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+
+.menu-lateral a:not(.menu-lateral-logo):hover {
+    background-color: var(--color-texto-nav);
+}
+
+.menu-lateral a.active,
+.menu-lateral a.active:hover {
+    background-color: var(--color-fondo-terciario);
+    color: var(--color-primario);
+    font-weight: 600;
+}
+
+.resumen {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    max-width: 48rem;
+    padding: 0 var(--espacio-4);
+    margin: 0 0 var(--espacio-7);
+}
+
+.resumen div {
+    display: flex;
+    flex-direction: column-reverse;
+}
+
+.resumen dt {
+    font-size: var(--texto-sm);
+    color: var(--color-texto-terciario);
+}
+
+.resumen-valor {
+    font-size: var(--texto-x1);
+    font-weight: 700;
+    color: var(--color-texto-secundario);
+    margin: 0;
+}
+
+.resumen-valor-destacado {
+    color: var(--color-primario);
+}
+
+.tabla {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--texto-base);
+}
+
+.tabla th {
+    padding: var(--espacio-3) var(--espacio-4) var(--espacio-5);
+    font-weight: 600;
+    color: var(--color-texto-terciario);
+    text-align: left;
+}
+
+.tabla td {
+    padding: var(--espacio-4);
+    border-top: var(--borde-1);
+    color: var(--color-texto);
+}
+
+.tabla th:last-child,
+.tabla td:last-child,
+.tabla .tabla-centro {
+    text-align: center;
+}
+
+/* ---------- Panel del vendedor ---------- */
+
+/* Titulo a la izquierda y boton "Publicar producto" a la derecha */
+.panel-usuario-encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--espacio-6);
+}
+
+.panel-usuario-nota {
+    padding-left: var(--espacio-4);
+    font-size: var(--texto-sm);
+    color: var(--color-texto-terciario);
+    margin: var(--espacio-6) 0 0;
+}
+
+/* La tabla puede deslizarse de lado si no cabe en la pantalla */
+.tabla-contenedor {
+    overflow-x: auto;
+}
+
+/* ---------- Responsive ---------- */
+
+/* Tablet y celular: el menu lateral pasa a ser una barra arriba */
+@media (max-width: 1024px) {
+    .panel-usuario {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto 1fr;
+    }
+
+    /* Fila 1: logo, rol y "Cerrar sesion"  ·  Fila 2: enlaces */
+    .menu-lateral {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--espacio-2) var(--espacio-4);
+        padding: var(--espacio-4) var(--espacio-5);
+        border-right: none;
+        border-bottom: var(--borde-1);
+    }
+
+    .menu-lateral-rol {
+        margin: 0;
+    }
+
+    .menu-lateral-salir {
+        order: 2;
+        margin: 0 0 0 auto;
+        border-top: none;
+        border-radius: var(--radio-sm);
+    }
+
+    /* Los enlaces en fila; si no caben, se deslizan de lado */
+    .menu-lateral nav {
+        order: 3;
+        flex-basis: 100%;
+        overflow-x: auto;
+    }
+
+    .menu-lateral ul {
+        flex-direction: row;
+    }
+
+    .menu-lateral a:not(.menu-lateral-logo) {
+        white-space: nowrap;
+    }
+
+    /* Los numeros se acomodan solos: 3 por fila si caben, si no 2 */
+    .resumen {
+        grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+        gap: var(--espacio-5);
+    }
+
+    /* Titulo y "Publicar producto": el boton baja si no cabe */
+    .panel-usuario-encabezado {
+        flex-wrap: wrap;
+        align-items: flex-start;
+        margin-bottom: var(--espacio-6);
+    }
+
+    /* La tabla mantiene un ancho minimo para que no se apriete (se desliza de lado) */
+    .tabla {
+        min-width: 40rem;
+    }
+}
+
+/* Celular: el menu se vuelve desplegable con el boton ☰ */
+@media (max-width: 640px) {
+    /* Menos espacio para que logo, rol y ☰ quepan en una sola fila */
+    .menu-lateral {
+        column-gap: var(--espacio-3);
+        padding: var(--espacio-3) var(--espacio-4);
+    }
+
+    .menu-lateral-boton {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        order: 2;
+        width: 2.75rem;
+        height: 2.75rem;
+        margin-left: auto;
+        border: none;
+        border-radius: var(--radio-sm);
+        background-color: transparent;
+        font-size: var(--texto-x1);
+        color: var(--color-primario);
+        cursor: pointer;
+    }
+
+    .menu-lateral-boton:hover {
+        background-color: var(--color-texto-nav);
+    }
+
+    /* Escondidos hasta que se presione ☰ */
+    .menu-lateral nav,
+    .menu-lateral-salir {
+        display: none;
+    }
+
+    .menu-lateral-abierto nav {
+        display: block;
+        padding-top: var(--espacio-3);
+        border-top: var(--borde-1);
+    }
+
+    /* Los enlaces uno debajo del otro */
+    .menu-lateral-abierto ul {
+        flex-direction: column;
+    }
+
+    .menu-lateral-abierto .menu-lateral-salir {
+        display: flex;
+        order: 4;
+        flex-basis: 100%;
+        margin: 0;
+    }
+}

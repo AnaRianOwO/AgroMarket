@@ -1,0 +1,164 @@
+.detalle {
+    padding: var(--espacio-5) var(--espacio-7) var(--espacio-7);
+}
+
+.detalle-ruta {
+    display: flex;
+    gap: var(--espacio-2);
+    font-size: var(--texto-sm);
+    color: var(--color-texto-terciario);
+    margin-bottom: var(--espacio-6);
+}
+
+.detalle-ruta a,
+.detalle-volver {
+    color: var(--color-texto-terciario);
+    text-decoration: none;
+}
+
+.detalle-ruta a:hover,
+.detalle-volver:hover {
+    color: var(--color-primario);
+    text-decoration: underline;
+}
+
+.detalle-contenido {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--espacio-7);
+    align-items: start;
+}
+
+.detalle-imagen {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    aspect-ratio: 1 / 0.93;
+    border-radius: var(--radio-md);
+    background-color: var(--color-secundario);
+    color: var(--color-fondo-principal);
+    font-size: var(--texto-base);
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.detalle-informacion {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    max-width: 30rem;
+    padding-top: var(--espacio-4);
+}
+
+.detalle-categoria {
+    font-size: var(--texto-sm);
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--color-secundario);
+    margin: 0 0 var(--espacio-4);
+}
+
+.detalle-informacion h2 {
+    font-size: var(--texto-x2);
+    color: var(--color-texto);
+    line-height: 1.1;
+    margin: 0 0 var(--espacio-3);
+}
+
+.detalle-productor {
+    font-size: var(--texto-sm);
+    color: var(--color-texto-terciario);
+    margin: 0 0 var(--espacio-6);
+}
+
+.detalle-precio {
+    display: flex;
+    align-items: baseline;
+    gap: var(--espacio-5);
+    width: 100%;
+    padding-bottom: var(--espacio-5);
+    border-bottom: var(--borde-1);
+    margin: 0 0 var(--espacio-5);
+}
+
+.detalle-precio strong {
+    font-size: var(--texto-x1);
+    color: var(--color-primario);
+}
+
+.detalle-precio span {
+    font-size: var(--texto-sm);
+    color: var(--color-texto-terciario);
+}
+
+.detalle-informacion h3 {
+    font-size: var(--texto-base);
+    color: var(--color-texto);
+    margin: 0 0 var(--espacio-3);
+}
+
+.detalle-descripcion {
+    font-size: var(--texto-base);
+    color: var(--color-texto-terciario);
+    margin: 0 0 var(--espacio-6);
+}
+
+.detalle-disponible {
+    font-size: var(--texto-base);
+    font-weight: 600;
+    color: var(--color-primario);
+    margin: 0 0 var(--espacio-5);
+}
+
+.detalle-etiqueta {
+    font-size: var(--texto-sm);
+    color: var(--color-texto);
+    margin-bottom: var(--espacio-3);
+}
+
+.detalle-informacion .selector-cantidad {
+    margin-bottom: var(--espacio-5);
+}
+
+.detalle-mensaje {
+    font-size: var(--texto-sm);
+    color: var(--color-primario);
+    background-color: var(--color-btn-exito);
+    padding: var(--espacio-3) var(--espacio-4);
+    border-radius: var(--radio-sm);
+    margin: var(--espacio-4) 0 0;
+}
+
+/* ---------- Responsive ---------- */
+
+/* Tablet: la foto arriba y la informacion debajo */
+@media (max-width: 1024px) {
+    .detalle-contenido {
+        grid-template-columns: 1fr;
+        gap: var(--espacio-6);
+    }
+
+    .detalle-imagen {
+        aspect-ratio: 16 / 9;
+    }
+
+    .detalle-informacion {
+        max-width: none;
+        padding-top: 0;
+    }
+}
+
+/* Celular: las migas de pan pueden bajar de linea y el boton va a lo ancho */
+@media (max-width: 640px) {
+    .detalle-ruta {
+        flex-wrap: wrap;
+    }
+
+    .detalle-imagen {
+        aspect-ratio: 4 / 3;
+    }
+
+    .detalle-informacion > .btn-principal {
+        align-self: stretch;
+    }
+}

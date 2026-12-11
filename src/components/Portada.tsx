@@ -9,7 +9,7 @@ export function Portada() {
                 <p className = "portada-descripcion">
                     Conecta con productores locales y encuentra alimentos de tu región en un solo lugar.
                 </p>
-                <Botones to = "/">Explorar productos</Botones>
+                <Botones to = "/productos">Explorar productos</Botones>
             </div>
             <div className = "portada-imagen">
                 <span>Cosecha local</span>
