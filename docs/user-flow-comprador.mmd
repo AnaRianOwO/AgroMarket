@@ -1,0 +1,15 @@
+flowchart TD
+ A[Inicio / página principal] --> B[Explorar catálogo]
+ B --> C[Buscar o filtrar productos]
+ C --> D[Ver detalle y disponibilidad]
+ D --> E{¿Ha iniciado sesión?}
+ E -- No --> F[Registro o inicio de sesión como comprador]
+ E -- Sí --> G[Indicar cantidad]
+ F --> G
+ G --> H{¿Cantidad disponible?}
+ H -- No --> I[Mostrar aviso de disponibilidad]
+ I --> G
+ H -- Sí --> J[Crear solicitud de pedido]
+ J --> K[Confirmación: Pendiente]
+ K --> L[Mis pedidos - requiere sesión]
+ L --> M[Consultar estado: Pendiente / Aceptado / Rechazado]

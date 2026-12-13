@@ -1,0 +1,18 @@
+flowchart TD
+ A[Inicio] --> B[Registro o inicio de sesión como productor]
+ B --> C[Panel del productor]
+ C --> D{¿Qué desea hacer?}
+ D --> E[Publicar producto]
+ E --> F[Ingresar nombre, categoría, precio, cantidad, unidad y descripción]
+ F --> G[Guardar producto]
+ G --> C
+ D --> H[Administrar productos]
+ H --> I[Editar o eliminar publicación]
+ I --> C
+ D --> J[Consultar pedidos recibidos]
+ J --> K{Decisión del productor}
+ K -- Aceptar --> L[Validar inventario y descontar cantidad]
+ K -- Rechazar --> M[Actualizar estado a Rechazado]
+ L --> N[Actualizar estado a Aceptado]
+ M --> O[Comprador puede consultar estado]
+ N --> O
