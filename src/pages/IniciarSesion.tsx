@@ -3,21 +3,19 @@ import type { SubmitEvent } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { Botones } from '../components/Botones.tsx'
 import { PanelBienvenida } from '../components/PanelBienvenida.tsx'
-import { usuarios } from '../data/usuarios.ts'
+import { useUsuarios } from '../hooks/useUsuarios.ts'
 import '../styles/autenticacion.css'
 
 export function IniciarSesion() {
     const navegar = useNavigate()
+    const { buscarUsuario } = useUsuarios()
     const [error, setError] = useState('')
 
     function manejarEnvio(evento: SubmitEvent<HTMLFormElement>) {
         evento.preventDefault()
 
         const datos = new FormData(evento.currentTarget)
-        const correo = String(datos.get('correo')).trim().toLowerCase()
-        const contrasena = String(datos.get('contrasena'))
-
-        const usuario = usuarios.find((u) => u.correo === correo && u.contrasena === contrasena)
+        const usuario = buscarUsuario(String(datos.get('correo')), String(datos.get('contrasena')))
 
         if (!usuario) {
             setError('El correo o la contraseña no son correctos.')

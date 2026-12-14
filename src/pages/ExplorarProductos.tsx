@@ -4,7 +4,7 @@ import { Encabezado } from '../components/Encabezado.tsx'
 import { TituloSeccion } from '../components/TituloSeccion.tsx'
 import { ListaProductos } from '../components/ListaProductos.tsx'
 import { Botones } from '../components/Botones.tsx'
-import { productos } from '../data/productos.ts'
+import { useProductos } from '../hooks/useProductos.ts'
 import type { Categoria } from '../types/producto.ts'
 import { nombresCategoria } from '../utils/formato.ts'
 import '../styles/explorarProductos.css'
@@ -20,6 +20,7 @@ function normalizar(texto: string) {
 }
 
 export function ExplorarProductos() {
+    const { productos } = useProductos()
     const [texto, setTexto] = useState('')            
     const [busqueda, setBusqueda] = useState('')     
     const [categoria, setCategoria] = useState<Categoria | 'todos'>('todos')

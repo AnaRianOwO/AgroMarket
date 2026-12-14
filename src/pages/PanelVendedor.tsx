@@ -3,14 +3,16 @@ import { TituloSeccion } from '../components/TituloSeccion.tsx'
 import { Resumen } from '../components/Resumen.tsx'
 import { EtiquetaEstado } from '../components/EtiquetaEstado.tsx'
 import { Botones } from '../components/Botones.tsx'
-import { pedidos } from '../data/pedidos.ts'
-import { productos } from '../data/productos.ts'
+import { usePedidos } from '../hooks/usePedidos.ts'
+import { useProductos } from '../hooks/useProductos.ts'
 import { productorDePrueba } from '../data/usuarios.ts'
 import { enlacesVendedor } from '../data/menus.ts'
 import { nombresUnidad } from '../utils/formato.ts'
 import '../styles/panelUsuario.css'
 
 export function PanelVendedor() {
+    const { pedidos } = usePedidos()
+    const { productos } = useProductos()
     const misProductos = productos.filter((producto) => producto.productor === productorDePrueba)
 
     const pedidosRecibidos = pedidos.filter((pedido) =>

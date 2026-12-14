@@ -2,8 +2,8 @@ import { MenuLateral } from '../components/MenuLateral.tsx'
 import { TituloSeccion } from '../components/TituloSeccion.tsx'
 import { Resumen } from '../components/Resumen.tsx'
 import { EtiquetaEstado } from '../components/EtiquetaEstado.tsx'
-import { pedidos as todosLosPedidos } from '../data/pedidos.ts'
-import { productos } from '../data/productos.ts'
+import { usePedidos } from '../hooks/usePedidos.ts'
+import { useProductos } from '../hooks/useProductos.ts'
 import { compradorDePrueba } from '../data/usuarios.ts'
 import { enlacesComprador } from '../data/menus.ts'
 import type { EstadoPedido } from '../types/pedido.ts'
@@ -11,6 +11,8 @@ import { formatearFecha, nombresUnidad } from '../utils/formato.ts'
 import '../styles/panelUsuario.css'
 
 export function MisPedidos() {
+    const { pedidos: todosLosPedidos } = usePedidos()
+    const { productos } = useProductos()
     const pedidos = todosLosPedidos.filter((pedido) => pedido.comprador === compradorDePrueba)
 
     function contar(estado: EstadoPedido) {

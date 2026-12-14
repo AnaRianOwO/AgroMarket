@@ -4,7 +4,7 @@ import { Link, useNavigate } from 'react-router'
 import { MenuLateral } from '../components/MenuLateral.tsx'
 import { TituloSeccion } from '../components/TituloSeccion.tsx'
 import { Botones } from '../components/Botones.tsx'
-import { productos } from '../data/productos.ts'
+import { useProductos } from '../hooks/useProductos.ts'
 import { productorDePrueba } from '../data/usuarios.ts'
 import { enlacesVendedor } from '../data/menus.ts'
 import type { Categoria, Unidad } from '../types/producto.ts'
@@ -14,6 +14,7 @@ import '../styles/publicarProducto.css'
 
 export function PublicarProducto() {
     const navegar = useNavigate()
+    const { crearProducto } = useProductos()
     const [imagen, setImagen] = useState<File | null>(null)
     const [arrastrando, setArrastrando] = useState(false)
 
@@ -30,8 +31,7 @@ export function PublicarProducto() {
         evento.preventDefault()
         const datos = new FormData(evento.currentTarget)
 
-        productos.unshift({
-            id: Math.max(...productos.map((p) => p.id)) + 1,
+        crearProducto({
             nombre: String(datos.get('nombre')).trim(),
             productor: productorDePrueba,
             precio: Number(datos.get('precio')),

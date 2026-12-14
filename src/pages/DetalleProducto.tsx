@@ -3,12 +3,16 @@ import { Link, useParams } from 'react-router'
 import { Encabezado } from '../components/Encabezado.tsx'
 import { Botones } from '../components/Botones.tsx'
 import { SelectorCantidad } from '../components/SelectorCantidad.tsx'
-import { productos } from '../data/productos.ts'
+import { useProductos } from '../hooks/useProductos.ts'
+import { usePedidos } from '../hooks/usePedidos.ts'
+import { compradorDePrueba } from '../data/usuarios.ts'
 import { formatearPrecio, nombresCategoria, nombresUnidad } from '../utils/formato.ts'
 import '../styles/detalleProducto.css'
 
 export function DetalleProducto() {
     const { id } = useParams()
+    const { productos } = useProductos()
+    const { crearPedido } = usePedidos()
     const producto = productos.find((p) => p.id === Number(id))
 
     const [cantidad, setCantidad] = useState(1)
@@ -27,6 +31,12 @@ export function DetalleProducto() {
     }
 
     const unidad = nombresUnidad[producto.unidad]
+
+    // Guarda el pedido en la base de datos: despues aparece en "Mis pedidos" y en el panel del vendedor.
+    function solicitar(productoId: number) {
+        crearPedido({ comprador: compradorDePrueba, productoId, cantidad })
+        setSolicitado(true)
+    }
 
     return (
         <>
@@ -70,7 +80,7 @@ export function DetalleProducto() {
                             onCambiar = {(nueva) => { setCantidad(nueva); setSolicitado(false) }}
                         />
 
-                        <Botones onClick = {() => setSolicitado(true)}>Solicitar producto</Botones>
+                        <Botones onClick = {() => solicitar(producto.id)}>Solicitar producto</Botones>
                         {solicitado && (
                             <p className = "detalle-mensaje" role = "status">
                                 Solicitaste {cantidad} {unidad.corta} de {producto.nombre}.

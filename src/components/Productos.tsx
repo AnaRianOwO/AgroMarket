@@ -1,8 +1,10 @@
 import { TituloSeccion } from './TituloSeccion.tsx'
 import { ListaProductos } from './ListaProductos.tsx'
-import { productos } from '../data/productos.ts'
+import { useProductos } from '../hooks/useProductos.ts'
 
 export function Productos() {
+    const { productos } = useProductos()
+
     return (
         <section className = "productos">
             <TituloSeccion

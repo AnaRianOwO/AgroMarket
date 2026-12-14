@@ -34,3 +34,10 @@ export function formatearFecha(fecha: string) {
     const [anio, mes, dia] = fecha.split('-')
     return `${dia} ${meses[Number(mes) - 1]} ${anio}`
 }
+
+// La fecha de hoy en el formato de la base de datos: "AAAA-MM-DD".
+export function fechaDeHoy(hoy = new Date()) {
+    const mes = String(hoy.getMonth() + 1).padStart(2, '0')
+    const dia = String(hoy.getDate()).padStart(2, '0')
+    return `${hoy.getFullYear()}-${mes}-${dia}`
+}
